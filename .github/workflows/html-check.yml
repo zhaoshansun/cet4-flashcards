@@ -1,0 +1,41 @@
+name: CET-4 HTML Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-html:
+    name: Check Flashcard Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: |
+          test -f index.html
+          echo "PASS: index.html exists"
+
+      - name: Check required functions
+        run: |
+          grep -q 'function nextWord()' index.html
+          grep -q 'function previousWord()' index.html
+          grep -q 'function randomWord()' index.html
+          echo "PASS: All required functions exist"
+
+      - name: Check HTML structure
+        run: |
+          grep -qi '<!DOCTYPE html>' index.html
+          grep -qi '</html>' index.html
+          echo "PASS: Basic HTML structure exists"
+
+      - name: Finish
+        run: echo "All CET-4 Flashcard checks passed!"
