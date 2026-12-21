@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CET-4 Flashcards</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5fa;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .card {
+      width: 300px;
+      height: 180px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px #0002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>CET-4 Vocabulary Flashcards</h1>
+  <p>Click the card to reveal its meaning.</p>
+
+  <div class="card" id="card" onclick="flipCard()">
+    abandon
+  </div>
+
+  <button onclick="nextWord()">Next Word</button>
+  <p id="progress">1 / 5</p>
+
+  <script>
+    const words = [
+      { en: "abandon", zh: "放弃；抛弃" },
+      { en: "ability", zh: "能力" },
+      { en: "absorb", zh: "吸收" },
+      { en: "academic", zh: "学术的" },
+      { en: "access", zh: "进入；使用权" }
+    ];
+
+    let index = 0;
+    let flipped = false;
+
+    function renderCard() {
+      document.getElementById("card").textContent =
+        flipped ? words[index].zh : words[index].en;
+
+      document.getElementById("progress").textContent =
+        `${index + 1} / ${words.length}`;
+    }
+
+    function flipCard() {
+      flipped = !flipped;
+      renderCard();
+    }
+
+    function nextWord() {
+      index = (index + 1) % words.length;
+      flipped = false;
+      renderCard();
+    }
+
+    renderCard();
+  </script>
+</body>
+</html>
