@@ -49,6 +49,7 @@
 
     <button onclick="previousWord()">Previous Word</button>
     <button onclick="nextWord()">Next Word</button>
+    <button onclick="randomWord()">Random Word</button>
     <p id="progress">1 / 5</p>
 
     <script>
@@ -83,6 +84,21 @@
         }
         function previousWord() {
             index = (index - 1 + words.length) % words.length;
+            flipped = false;
+            renderCard();
+        }
+        function randomWord() {
+            if (words.length <= 1) {
+                return;
+            }
+
+            let newIndex;
+
+            do {
+                newIndex = Math.floor(Math.random() * words.length);
+            } while (newIndex === index);
+
+            index = newIndex;
             flipped = false;
             renderCard();
         }
