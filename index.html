@@ -36,6 +36,11 @@
             color: white;
             cursor: pointer;
         }
+
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 
@@ -50,6 +55,8 @@
     <button onclick="previousWord()">Previous Word</button>
     <button onclick="nextWord()">Next Word</button>
     <button onclick="randomWord()">Random Word</button>
+    <button id="speak-button" type="button" aria-label="Pronounce English word" onclick="speakWord()">🔊 Pronounce</button>
+    <p id="speech-status" role="status" aria-live="polite"></p>
     <p id="progress">1 / 5</p>
 
     <script>
@@ -63,6 +70,15 @@
 
         let index = 0;
         let flipped = false;
+        const speechSupported =
+            typeof window.speechSynthesis !== "undefined" &&
+            typeof window.SpeechSynthesisUtterance === "function";
+
+        const speakButton = document.getElementById("speak-button");
+        speakButton.disabled = !speechSupported;
+        document.getElementById("speech-status").textContent = speechSupported
+            ? ""
+            : "Speech synthesis is not supported in this browser.";
 
         function renderCard() {
             document.getElementById("card").textContent =
@@ -70,6 +86,27 @@
 
             document.getElementById("progress").textContent =
                 `${index + 1} / ${words.length}`;
+        }
+
+        function speakWord() {
+            if (!speechSupported) {
+                return;
+            }
+
+            const utterance = new window.SpeechSynthesisUtterance(words[index].en);
+            const voices = window.speechSynthesis.getVoices();
+            const voice = voices.find(voice => voice.lang.toLowerCase() === "en-us") ||
+                voices.find(voice => voice.lang.toLowerCase().startsWith("en-"));
+
+            if (voice) {
+                utterance.voice = voice;
+                utterance.lang = voice.lang;
+            } else {
+                utterance.lang = "en-US";
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
         }
 
         function flipCard() {
